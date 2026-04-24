@@ -46,20 +46,7 @@ class Chatgpt:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.CHATGPT,
-            "prompt": prompt,
-            "search": search,
-            "geo_location": geo_location,
-            "render": render,
-            "parse": parse,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class ChatgptAsync:
@@ -108,22 +95,4 @@ class ChatgptAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.CHATGPT,
-            "prompt": prompt,
-            "search": search,
-            "geo_location": geo_location,
-            "render": render,
-            "parse": parse,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

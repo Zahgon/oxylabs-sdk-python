@@ -55,25 +55,7 @@ class Universal:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.UNIVERSAL,
-            "url": url,
-            "user_agent_type": user_agent_type,
-            "geo_location": geo_location,
-            "render": render,
-            "content_encoding": content_encoding,
-            "context": context,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            "browser_instructions": browser_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 class UniversalAsync:
     def __init__(self, api_instance:AsyncAPI) -> None:
@@ -127,27 +109,4 @@ class UniversalAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.UNIVERSAL,
-            "url": url,
-            "user_agent_type": user_agent_type,
-            "geo_location": geo_location,
-            "render": render,
-            "content_encoding": content_encoding,
-            "context": context,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            "browser_instructions": browser_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

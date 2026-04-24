@@ -59,27 +59,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "limit": limit,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "context": context,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_url(
         self,
@@ -111,22 +91,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_URL,
-            "url": url,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "geo_location": geo_location,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_ads(
         self,
@@ -166,26 +131,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_ADS,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            "context": context,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_travel_hotels(
         self,
@@ -224,22 +170,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_TRAVEL_HOTELS,
-            "query": query,
-            "start_page": start_page,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_images(
         self,
@@ -279,35 +210,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            "context": context,
-            **kwargs,
-        }
-        payload.setdefault("context", [])
-
-        for item in payload["context"]:
-            if item.get("key") == "tbm":
-                item["value"] = item.get("value", "isch")
-                break
-        else:
-            payload["context"].append({"key": "tbm", "value": "isch"})
-
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_trends_explore(
         self,
@@ -335,19 +238,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_TRENDS_EXPLORE,
-            "query": query,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "callback_url": callback_url,
-            "context": context,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_maps(
         self,
@@ -386,24 +277,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_MAPS,
-            "query": query,
-            "render": render,
-            "user_agent_type": user_agent_type,
-            "geo_location": geo_location,
-            "locale": locale,
-            "start_page": start_page,
-            "pages": pages,
-            "limit": limit,
-            "callback_url": callback_url,
-            "context": context,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_lens(
         self,
@@ -436,21 +310,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_LENS,
-            "query": query,
-            "render": render,
-            "parse": parse,
-            "user_agent_type": user_agent_type,
-            "geo_location": geo_location,
-            "locale": locale,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_ai_mode(
         self,
@@ -480,19 +340,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_AI_MODE,
-            "query": query,
-            "render": render,
-            "parse": parse,
-            "geo_location": geo_location,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_news(
         self,
@@ -535,36 +383,7 @@ class Google:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "limit": limit,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            "context": context,
-            **kwargs,
-        }
-        payload["context"] = payload.get("context") or []
-
-        for item in payload["context"]:
-            if item.get("key") == "tbm":
-                item["value"] = item.get("value", "nws")
-                break
-        else:
-            payload["context"].append({"key": "tbm", "value": "nws"})
-
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 class GoogleAsync:
     def __init__(self, api_instance:AsyncAPI) -> None:
@@ -623,32 +442,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "limit": limit,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "context": context,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_url(
         self,
@@ -686,27 +480,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_URL,
-            "url": url,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "geo_location": geo_location,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_ads(
         self,
@@ -752,31 +526,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_ADS,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            "context": context,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_travel_hotels(
         self,
@@ -822,27 +572,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_TRAVEL_HOTELS,
-            "query": query,
-            "start_page": start_page,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_images(
         self,
@@ -887,40 +617,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            "context": context,
-            **kwargs,
-        }
-        payload.setdefault("context", [])
-
-        for item in payload["context"]:
-            if item.get("key") == "tbm":
-                item["value"] = item.get("value", "isch")
-                break
-        else:
-            payload["context"].append({"key": "tbm", "value": "isch"})
-
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_trends_explore(
         self,
@@ -954,24 +651,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_TRENDS_EXPLORE,
-            "query": query,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "callback_url": callback_url,
-            "context": context,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_maps(
         self,
@@ -1016,28 +696,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_MAPS,
-            "query": query,
-            "render": render,
-            "user_agent_type": user_agent_type,
-            "geo_location": geo_location,
-            "locale": locale,
-            "start_page": start_page,
-            "pages": pages,
-            "limit": limit,
-            "callback_url": callback_url,
-            "context": context,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_lens(
         self,
@@ -1076,26 +735,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_LENS,
-            "query": query,
-            "render": render,
-            "parse": parse,
-            "user_agent_type": user_agent_type,
-            "geo_location": geo_location,
-            "locale": locale,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_ai_mode(
         self,
@@ -1131,24 +771,7 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_AI_MODE,
-            "query": query,
-            "render": render,
-            "parse": parse,
-            "geo_location": geo_location,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_news(
         self,
@@ -1197,38 +820,4 @@ class GoogleAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "limit": limit,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            "context": context,
-            **kwargs,
-        }
-        payload["context"] = payload.get("context") or []
-
-        for item in payload["context"]:
-            if item.get("key") == "tbm":
-                item["value"] = item.get("value", "nws")
-                break
-        else:
-            payload["context"].append({"key": "tbm", "value": "nws"})
-
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

@@ -43,19 +43,7 @@ class Tiktok:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.TIKTOK_SHOP_SEARCH,
-            "query": query,
-            "country": country,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_shop_product(
         self,
@@ -84,19 +72,7 @@ class Tiktok:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.TIKTOK_SHOP_PRODUCT,
-            "product_id": product_id,
-            "country": country,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_shop_url(
         self,
@@ -125,19 +101,7 @@ class Tiktok:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.TIKTOK_URL,
-            "url": url,
-            "country": country,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class TiktokAsync:
@@ -183,24 +147,7 @@ class TiktokAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.TIKTOK_SHOP_SEARCH,
-            "query": query,
-            "country": country,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_shop_product(
         self,
@@ -235,24 +182,7 @@ class TiktokAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.TIKTOK_SHOP_PRODUCT,
-            "product_id": product_id,
-            "country": country,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_shop_url(
         self,
@@ -287,21 +217,4 @@ class TiktokAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.TIKTOK_URL,
-            "url": url,
-            "country": country,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

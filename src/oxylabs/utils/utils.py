@@ -87,26 +87,7 @@ def validate_url(input_url: str, host: str) -> None:
     Returns:
         None
     """
-    # Check if the URL is empty
-    if not input_url:
-        raise ValueError("URL parameter is empty")
-
-    # Parse the URL
-    parsed_url = urlparse(input_url)
-
-    # Check if the scheme (protocol) is present and not empty
-    if not parsed_url.scheme:
-        raise ValueError("URL is missing scheme")
-
-    # Check if the host is present and not empty
-    if not parsed_url.netloc:
-        raise ValueError("URL is missing a host")
-
-    # Check if the host matches the expected domain or host
-    if host not in parsed_url.netloc:
-        raise ValueError(f"URL does not belong to {host}")
-
-    return None
+    pass
 
 
 async def ensure_session(session) -> aiohttp.ClientSession:
@@ -259,8 +240,7 @@ def validate_empty(args: Any) -> None:
     Raises:
         ValueError: If the argument is not empty.
     """
-    if args:
-        raise ValueError("_args must be empty")
+    pass
 
 
 def validate_string_array(args: List[str]) -> None:
@@ -273,10 +253,7 @@ def validate_string_array(args: List[str]) -> None:
     Raises:
         ValueError: If `args` is not a list of non-empty strings.
     """
-    if not isinstance(args, list) or not all(
-        isinstance(elem, str) and elem for elem in args
-    ):
-        raise ValueError("_args must be a list of non-empty strings")
+    pass
 
 
 def validate_string(args: str) -> None:
@@ -289,8 +266,7 @@ def validate_string(args: str) -> None:
     Raises:
         ValueError: If the argument is not a non-empty string.
     """
-    if not isinstance(args, str) or not args:
-        raise ValueError("_args must be a non-empty string")
+    pass
 
 
 def validate_optional_string(args: str) -> None:
@@ -303,8 +279,7 @@ def validate_optional_string(args: str) -> None:
     Raises:
         ValueError: If the argument is not a non-empty string or None.
     """
-    if args is not None and (not isinstance(args, str) or not args):
-        raise ValueError("_args must be a non-empty string or None")
+    pass
 
 
 def validate_non_zero_int(args: int) -> None:
@@ -320,8 +295,7 @@ def validate_non_zero_int(args: int) -> None:
     Returns:
         None
     """
-    if not isinstance(args, int) or args == 0:
-        raise ValueError("_args must be a non-zero integer")
+    pass
 
 
 def validate_optional_int(args: int) -> None:
@@ -334,8 +308,7 @@ def validate_optional_int(args: int) -> None:
     Raises:
         ValueError: If the argument is not a non-zero integer or None.
     """
-    if args is not None and (not isinstance(args, int) or args == 0):
-        raise ValueError("_args must be a non-zero integer or None")
+    pass
 
 
 def validate_list_string_optional_int(args: list) -> None:
@@ -349,14 +322,4 @@ def validate_list_string_optional_int(args: list) -> None:
         ValueError: If the first argument is not a non-empty string or if the
         second argument is not a non-zero integer when present.
     """
-    if (
-        not isinstance(args, list)
-        or len(args) < 1
-        or not isinstance(args[0], str)
-        or not args[0]
-    ):
-        raise ValueError("_args first argument must be a non-empty string")
-    if len(args) > 1 and (not isinstance(args[1], int) or args[1] == 0):
-        raise ValueError(
-            "_args second argument must be a non-zero integer when present"
-        )
+    pass

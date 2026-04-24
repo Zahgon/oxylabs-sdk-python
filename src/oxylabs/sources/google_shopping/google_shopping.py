@@ -59,27 +59,7 @@ class GoogleShopping:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_SHOPPING_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "locale": locale,
-            "results_language": results_language,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_shopping_url(
         self,
@@ -112,22 +92,7 @@ class GoogleShopping:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_SHOPPING_URL,
-            "url": url,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "geo_location": geo_location,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_shopping_products(
         self,
@@ -162,24 +127,7 @@ class GoogleShopping:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.GOOGLE_SHOPPING_PRODUCT,
-            "query": query,
-            "locale": locale,
-            "results_language": results_language,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 class GoogleShoppingAsync:
     def __init__(self, api_instance:AsyncAPI) -> None:
@@ -237,32 +185,7 @@ class GoogleShoppingAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_SHOPPING_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "locale": locale,
-            "results_language": results_language,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_shopping_url(
         self,
@@ -299,27 +222,7 @@ class GoogleShoppingAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_SHOPPING_URL,
-            "url": url,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "geo_location": geo_location,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_shopping_products(
         self,
@@ -360,27 +263,5 @@ class GoogleShoppingAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.GOOGLE_SHOPPING_PRODUCT,
-            "query": query,
-            "locale": locale,
-            "results_language": results_language,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 

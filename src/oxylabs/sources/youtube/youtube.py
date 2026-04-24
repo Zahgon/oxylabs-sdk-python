@@ -38,17 +38,7 @@ class Youtube:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.YOUTUBE_TRANSCRIPT,
-            "query": query,
-            "context": context,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_search(
         self,
@@ -104,31 +94,7 @@ class Youtube:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.YOUTUBE_SEARCH,
-            "query": query,
-            "upload_date": upload_date,
-            "type": type,
-            "duration": duration,
-            "sort_by": sort_by,
-            "360": filter_360,
-            "3d": filter_3d,
-            "4k": filter_4k,
-            "creative_commons": creative_commons,
-            "hd": hd,
-            "hdr": hdr,
-            "live": live,
-            "location": location,
-            "purchased": purchased,
-            "subtitles": subtitles,
-            "vr180": vr180,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_search_max(
         self,
@@ -184,31 +150,7 @@ class Youtube:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.YOUTUBE_SEARCH_MAX,
-            "query": query,
-            "upload_date": upload_date,
-            "type": type,
-            "duration": duration,
-            "sort_by": sort_by,
-            "360": filter_360,
-            "3d": filter_3d,
-            "4k": filter_4k,
-            "creative_commons": creative_commons,
-            "hd": hd,
-            "hdr": hdr,
-            "live": live,
-            "location": location,
-            "purchased": purchased,
-            "subtitles": subtitles,
-            "vr180": vr180,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_metadata(
         self,
@@ -233,17 +175,7 @@ class Youtube:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.YOUTUBE_METADATA,
-            "query": query,
-            "parse": parse,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_channel(
         self,
@@ -270,18 +202,7 @@ class Youtube:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.YOUTUBE_CHANNEL,
-            "channel_handle": channel_handle,
-            "parse": parse,
-            "limit": limit,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_subtitles(
         self,
@@ -305,17 +226,7 @@ class Youtube:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.YOUTUBE_SUBTITLES,
-            "query": query,
-            "context": context,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_video_trainability(
         self,
@@ -337,16 +248,7 @@ class Youtube:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.YOUTUBE_VIDEO_TRAINABILITY,
-            "video_id": video_id,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_autocomplete(
         self,
@@ -372,18 +274,7 @@ class Youtube:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.YOUTUBE_AUTOCOMPLETE,
-            "query": query,
-            "location": location,
-            "language": language,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class YoutubeAsync:
@@ -424,22 +315,7 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_TRANSCRIPT,
-            "query": query,
-            "context": context,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_search(
         self,
@@ -502,36 +378,7 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_SEARCH,
-            "query": query,
-            "upload_date": upload_date,
-            "type": type,
-            "duration": duration,
-            "sort_by": sort_by,
-            "360": filter_360,
-            "3d": filter_3d,
-            "4k": filter_4k,
-            "creative_commons": creative_commons,
-            "hd": hd,
-            "hdr": hdr,
-            "live": live,
-            "location": location,
-            "purchased": purchased,
-            "subtitles": subtitles,
-            "vr180": vr180,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_search_max(
         self,
@@ -594,36 +441,7 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_SEARCH_MAX,
-            "query": query,
-            "upload_date": upload_date,
-            "type": type,
-            "duration": duration,
-            "sort_by": sort_by,
-            "360": filter_360,
-            "3d": filter_3d,
-            "4k": filter_4k,
-            "creative_commons": creative_commons,
-            "hd": hd,
-            "hdr": hdr,
-            "live": live,
-            "location": location,
-            "purchased": purchased,
-            "subtitles": subtitles,
-            "vr180": vr180,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_metadata(
         self,
@@ -654,22 +472,7 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_METADATA,
-            "query": query,
-            "parse": parse,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_channel(
         self,
@@ -702,23 +505,7 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_CHANNEL,
-            "channel_handle": channel_handle,
-            "parse": parse,
-            "limit": limit,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_subtitles(
         self,
@@ -748,22 +535,7 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_SUBTITLES,
-            "query": query,
-            "context": context,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_video_trainability(
         self,
@@ -791,21 +563,7 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_VIDEO_TRAINABILITY,
-            "video_id": video_id,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_download(
         self,
@@ -842,24 +600,7 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_DOWNLOAD,
-            "query": query,
-            "storage_type": storage_type,
-            "storage_url": storage_url,
-            "context": context,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_autocomplete(
         self,
@@ -891,20 +632,4 @@ class YoutubeAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.YOUTUBE_AUTOCOMPLETE,
-            "query": query,
-            "location": location,
-            "language": language,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

@@ -48,7 +48,7 @@ class ProxyClient:
         Returns:
             str: The constructed proxy URL.
         """
-        return f"http://{self._username}:{self._password}@{PROXY_BASE_URL}:{PROXY_PORT}"
+        pass
 
     def get(
         self, url: str, request_timeout: Optional[int] = None
@@ -116,7 +116,7 @@ class ProxyClient:
         Returns:
             None
         """
-        self._session.headers["x-oxylabs-user-agent-type"] = user_agent_type
+        pass
 
     def add_render_header(self, render: str) -> None:
         """
@@ -130,7 +130,7 @@ class ProxyClient:
         Returns:
             None
         """
-        self._session.headers["x-oxylabs-render"] = render
+        pass
 
     def add_parse_header(
         self, parse: bool = False, parsing_instructions: Optional[dict] = None
@@ -147,17 +147,7 @@ class ProxyClient:
         Returns:
             None
         """
-
-        if parse or parsing_instructions:
-            self._session.headers["x-oxylabs-parse"] = "1"
-            if self._is_universal_source():
-                self._session.headers["x-oxylabs-parser-type"] = (
-                    "universal_ecommerce"
-                )
-            else:
-                self._session.headers.pop("x-oxylabs-parser-type", None)
-        else:
-            self._session.headers.pop("x-oxylabs-parse", None)
+        pass
 
     def _is_universal_source(self) -> bool:
         """
@@ -167,14 +157,7 @@ class ProxyClient:
             bool: True if the URL belongs to a universal source, False
             otherwise.
         """
-        parsed_url = urlparse(self._url_to_scrape)
-        if any(
-            domain in parsed_url.netloc.decode()
-            for domain in NON_UNIVERSAL_DOMAINS
-        ):
-            return False
-
-        return True
+        pass
 
     def add_geo_location_header(self, geo_location: str) -> None:
         """
@@ -189,4 +172,4 @@ class ProxyClient:
         Returns:
             None
         """
-        self._session.headers["x-oxylabs-geo-location"] = geo_location
+        pass

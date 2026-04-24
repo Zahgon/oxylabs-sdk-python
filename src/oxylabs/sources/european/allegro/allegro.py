@@ -53,23 +53,7 @@ class Allegro:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.ALLEGRO_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "delivery_time": delivery_time,
-            "shipping_from": shipping_from,
-            "store_city": store_city,
-            "store_region": store_region,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_product(
         self,
@@ -95,18 +79,7 @@ class Allegro:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.ALLEGRO_PRODUCT,
-            "product_id": product_id,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class AllegroAsync:
@@ -162,28 +135,7 @@ class AllegroAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.ALLEGRO_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "delivery_time": delivery_time,
-            "shipping_from": shipping_from,
-            "store_city": store_city,
-            "store_region": store_region,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_product(
         self,
@@ -215,20 +167,4 @@ class AllegroAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.ALLEGRO_PRODUCT,
-            "product_id": product_id,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

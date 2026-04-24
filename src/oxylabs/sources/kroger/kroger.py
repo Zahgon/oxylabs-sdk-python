@@ -46,21 +46,7 @@ class Kroger:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.KROGER_PRODUCT,
-            "product_id": product_id,
-            "render": render,
-            "callback_url": callback_url,
-            "user_agent_type": user_agent_type,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "fulfillment_type": fulfillment_type,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_search(
         self,
@@ -94,22 +80,7 @@ class Kroger:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.KROGER_SEARCH,
-            "query": query,
-            "render": render,
-            "callback_url": callback_url,
-            "user_agent_type": user_agent_type,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "fulfillment_type": fulfillment_type,
-            "context": context,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_url(
         self,
@@ -141,21 +112,7 @@ class Kroger:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.KROGER,
-            "url": url,
-            "render": render,
-            "callback_url": callback_url,
-            "user_agent_type": user_agent_type,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "fulfillment_type": fulfillment_type,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class KrogerAsync:
@@ -204,26 +161,7 @@ class KrogerAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.KROGER_PRODUCT,
-            "product_id": product_id,
-            "render": render,
-            "callback_url": callback_url,
-            "user_agent_type": user_agent_type,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "fulfillment_type": fulfillment_type,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_search(
         self,
@@ -263,27 +201,7 @@ class KrogerAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.KROGER_SEARCH,
-            "query": query,
-            "render": render,
-            "callback_url": callback_url,
-            "user_agent_type": user_agent_type,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "fulfillment_type": fulfillment_type,
-            "context": context,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_url(
         self,
@@ -321,23 +239,4 @@ class KrogerAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.KROGER,
-            "url": url,
-            "render": render,
-            "callback_url": callback_url,
-            "user_agent_type": user_agent_type,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "fulfillment_type": fulfillment_type,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

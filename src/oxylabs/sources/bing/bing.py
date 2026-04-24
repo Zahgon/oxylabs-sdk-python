@@ -57,28 +57,7 @@ class Bing:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.BING_SEARCH,
-            "domain": domain,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "limit": limit,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "callback_url": callback_url,
-            "render": render,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_url(
         self,
@@ -111,22 +90,7 @@ class Bing:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.BING_URL,
-            "url": url,
-            "user_agent_type": user_agent_type,
-            "geo_location": geo_location,
-            "callback_url": callback_url,
-            "render": render,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class BingAsync:
@@ -185,33 +149,7 @@ class BingAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-
-        payload = {
-            "source": source.BING_SEARCH,
-            "domain": domain,
-            "query": query,
-            "start_page": start_page,
-            "pages": pages,
-            "limit": limit,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "callback_url": callback_url,
-            "render": render,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_url(
         self,
@@ -251,24 +189,4 @@ class BingAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-
-        payload = {
-            "source": source.BING_URL,
-            "url": url,
-            "user_agent_type": user_agent_type,
-            "geo_location": geo_location,
-            "callback_url": callback_url,
-            "render": render,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

@@ -63,29 +63,7 @@ class Amazon:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.AMAZON_SEARCH,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "start_page": start_page,
-            "pages": pages,
-            "sort_by": sort_by,
-            "refinements": refinements,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_url(
         self,
@@ -122,24 +100,7 @@ class Amazon:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.AMAZON_URL,
-            "url": url,
-            "geo_location": geo_location,
-            "locale": locale,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_product(
         self,
@@ -177,25 +138,7 @@ class Amazon:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.AMAZON_PRODUCT,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_pricing(
         self,
@@ -237,27 +180,7 @@ class Amazon:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.AMAZON_PRICING,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "start_page": start_page,
-            "pages": pages,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_reviews(
         self,
@@ -295,25 +218,7 @@ class Amazon:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.AMAZON_REVIEWS,
-            "query": query,
-            "domain": domain,
-            "start_page": start_page,
-            "pages": pages,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_questions(
         self,
@@ -347,23 +252,7 @@ class Amazon:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.AMAZON_QUESTIONS,
-            "query": query,
-            "domain": domain,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_bestsellers(
         self,
@@ -405,27 +294,7 @@ class Amazon:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.AMAZON_BEST_SELLERS,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "start_page": start_page,
-            "pages": pages,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_sellers(
         self,
@@ -461,24 +330,7 @@ class Amazon:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.AMAZON_SELLERS,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class AmazonAsync:
@@ -540,34 +392,7 @@ class AmazonAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.AMAZON_SEARCH,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "start_page": start_page,
-            "pages": pages,
-            "sort_by": sort_by,
-            "refinements": refinements,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_url(
         self,
@@ -610,29 +435,7 @@ class AmazonAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.AMAZON_URL,
-            "url": url,
-            "geo_location": geo_location,
-            "locale": locale,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_product(
         self,
@@ -676,30 +479,7 @@ class AmazonAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.AMAZON_PRODUCT,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_pricing(
         self,
@@ -747,32 +527,7 @@ class AmazonAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.AMAZON_PRICING,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "start_page": start_page,
-            "pages": pages,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_reviews(
         self,
@@ -816,30 +571,7 @@ class AmazonAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.AMAZON_REVIEWS,
-            "query": query,
-            "domain": domain,
-            "start_page": start_page,
-            "pages": pages,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_questions(
         self,
@@ -879,28 +611,7 @@ class AmazonAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.AMAZON_QUESTIONS,
-            "query": query,
-            "domain": domain,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_bestsellers(
         self,
@@ -948,32 +659,7 @@ class AmazonAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.AMAZON_BEST_SELLERS,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "start_page": start_page,
-            "pages": pages,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "context": context,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_sellers(
         self,
@@ -1015,26 +701,4 @@ class AmazonAsync:
         Returns:
             Response: The response containing the scraped results.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.AMAZON_SELLERS,
-            "query": query,
-            "domain": domain,
-            "locale": locale,
-            "geo_location": geo_location,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            "parse": parse,
-            "parsing_instructions": parsing_instructions,
-            **kwargs,
-        }
-        check_parsing_instructions_validity(parsing_instructions)
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

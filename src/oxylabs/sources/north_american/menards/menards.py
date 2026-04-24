@@ -52,24 +52,7 @@ class Menards:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.MENARDS_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "store_id": store_id,
-            "pickup_at_store_eligible": pickup_at_store_eligible,
-            "in_stock_today": in_stock_today,
-            "fulfillment_center": fulfillment_center,
-            "delivery_eligible": delivery_eligible,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_product(
         self,
@@ -97,19 +80,7 @@ class Menards:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.MENARDS_PRODUCT,
-            "product_id": product_id,
-            "store_id": store_id,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_url(
         self,
@@ -137,19 +108,7 @@ class Menards:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.MENARDS_URL,
-            "url": url,
-            "store_id": store_id,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class MenardsAsync:
@@ -204,29 +163,7 @@ class MenardsAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.MENARDS_SEARCH,
-            "query": query,
-            "start_page": start_page,
-            "store_id": store_id,
-            "pickup_at_store_eligible": pickup_at_store_eligible,
-            "in_stock_today": in_stock_today,
-            "fulfillment_center": fulfillment_center,
-            "delivery_eligible": delivery_eligible,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_product(
         self,
@@ -260,24 +197,7 @@ class MenardsAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.MENARDS_PRODUCT,
-            "product_id": product_id,
-            "store_id": store_id,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_url(
         self,
@@ -311,21 +231,4 @@ class MenardsAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.MENARDS_URL,
-            "url": url,
-            "store_id": store_id,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass

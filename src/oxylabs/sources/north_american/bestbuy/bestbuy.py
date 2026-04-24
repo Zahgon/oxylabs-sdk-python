@@ -51,23 +51,7 @@ class Bestbuy:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.BESTBUY_SEARCH,
-            "query": query,
-            "domain": domain,
-            "start_page": start_page,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "fulfillment_type": fulfillment_type,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     def scrape_product(
         self,
@@ -101,22 +85,7 @@ class Bestbuy:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(request_timeout=request_timeout)
-        payload = {
-            "source": source.BESTBUY_PRODUCT,
-            "product_id": product_id,
-            "domain": domain,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "parse": parse,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
 
 class BestbuyAsync:
@@ -170,28 +139,7 @@ class BestbuyAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.BESTBUY_SEARCH,
-            "query": query,
-            "domain": domain,
-            "start_page": start_page,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "fulfillment_type": fulfillment_type,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
 
     async def scrape_product(
         self,
@@ -231,24 +179,4 @@ class BestbuyAsync:
         Returns:
             Response: The response from the server after the job is completed.
         """
-
-        config = prepare_config(
-            request_timeout=request_timeout,
-            poll_interval=poll_interval,
-            job_completion_timeout=job_completion_timeout,
-            async_integration=True,
-        )
-        payload = {
-            "source": source.BESTBUY_PRODUCT,
-            "product_id": product_id,
-            "domain": domain,
-            "store_id": store_id,
-            "delivery_zip": delivery_zip,
-            "user_agent_type": user_agent_type,
-            "render": render,
-            "parse": parse,
-            "callback_url": callback_url,
-            **kwargs,
-        }
-        api_response = await self._api_instance.get_response(payload, config)
-        return Response(api_response)
+        pass
